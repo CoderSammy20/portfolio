@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="com.css">
- <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EST%3C/text%3E%3Ccircle cx='52' cy='14' r='6' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EST%3C/text%3E%3Ccircle cx='52' cy='14' r='6' fill='%23f59e0b'/%3E%3C/svg%3E">
 </head>
 <body>
   <div id="top"></div>
@@ -103,19 +103,20 @@
         <div class="section-header">
           <span class="section-eyebrow">Angebote</span>
           <h2 class="section-title">Leistungen &amp; Preise</h2>
-          <p class="section-lead">
+          <p class="section-lead" id="angeboteLead">
             Klare Pakete statt Kleingedrucktes. Jedes Angebot lässt sich individuell auf Ihr Projekt abstimmen.
           </p>
         </div>
 
         <div class="pricing-grid">
-          <article class="price-card">
+          <article class="price-card" data-sale-card>
+            <span class="price-badge" data-sale-badge hidden></span>
             <div class="price-icon" aria-hidden="true">🌐</div>
             <h3 class="price-title">Webseite Starter</h3>
             <p class="price-desc">Schlanke One-Page-Seite für Ihr Projekt, Ihr Angebot oder den ersten Auftritt.</p>
             <div class="price-amount">
               <span class="price-prefix">ab</span>
-              <span class="price-value">150 €</span>
+              <span class="price-value" data-base-price="150">150 €</span>
               <span class="price-unit">einmalig</span>
             </div>
             <ul class="price-features">
@@ -125,14 +126,14 @@
             </ul>
           </article>
 
-          <article class="price-card is-featured">
-            <span class="price-badge">Beliebt</span>
+          <article class="price-card is-featured" data-sale-card data-default-badge="Beliebt">
+            <span class="price-badge" data-sale-badge>Beliebt</span>
             <div class="price-icon" aria-hidden="true">🚀</div>
             <h3 class="price-title">Webseite Business</h3>
             <p class="price-desc">Mehrseitiger Auftritt mit Animationen, klaren Sektionen und individuellem Look.</p>
             <div class="price-amount">
               <span class="price-prefix">ab</span>
-              <span class="price-value">300 €</span>
+              <span class="price-value" data-base-price="300">300 €</span>
               <span class="price-unit">einmalig</span>
             </div>
             <ul class="price-features">
@@ -142,13 +143,14 @@
             </ul>
           </article>
 
-          <article class="price-card">
+          <article class="price-card" data-sale-card>
+            <span class="price-badge" data-sale-badge hidden></span>
             <div class="price-icon" aria-hidden="true">⚙️</div>
             <h3 class="price-title">Software &amp; Tools</h3>
             <p class="price-desc">Individuelle Skripte, Bots, kleine Web-Tools und praxisnahe Automatisierungen.</p>
             <div class="price-amount">
               <span class="price-prefix">ab</span>
-              <span class="price-value">65 €</span>
+              <span class="price-value" data-base-price="65">65 €</span>
               <span class="price-unit">pro Stunde</span>
             </div>
             <ul class="price-features">
@@ -158,13 +160,16 @@
             </ul>
           </article>
 
-          <article class="price-card">
+          <article class="price-card" data-sale-card>
+            <span class="price-badge" data-sale-badge hidden></span>
+            <!-- Schräge Banderole oben rechts -->
+            <span class="sale-ribbon" id="saleDeadlineRibbon" hidden></span>
             <div class="price-icon" aria-hidden="true">🛡️</div>
             <h3 class="price-title">Wartung &amp; Updates</h3>
             <p class="price-desc">Regelmäßige Updates, kleine Anpassungen im laufenden Betrieb und direkter Support.</p>
             <div class="price-amount">
               <span class="price-prefix">ab</span>
-              <span class="price-value">29 €</span>
+              <span class="price-value" data-base-price="29">29 €</span>
               <span class="price-unit">pro Monat</span>
             </div>
             <ul class="price-features">
@@ -175,7 +180,7 @@
           </article>
         </div>
 
-        <p class="price-note">
+        <p class="price-note" id="priceNote">
           Alle Preise sind unverbindliche Richtwerte – den genauen Umfang legen wir gemeinsam vorab fest.
         </p>
       </div>
@@ -196,6 +201,13 @@
         </div>
 
         <div class="news-grid">
+          <article class="news-card" id="saleNewsCard" hidden>
+            <span class="news-tag is-milestone">Aktion</span>
+            <h3 class="news-title" id="saleNewsTitle"></h3>
+            <p class="news-text" id="saleNewsText"></p>
+            <time class="news-date" id="saleNewsDate"></time>
+          </article>
+
           <article class="news-card">
             <span class="news-tag is-milestone">Meilenstein</span>
             <h3 class="news-title">SamTech startet durch</h3>
@@ -388,7 +400,78 @@
   </main>
 
   <script>
+    // =========================================================
+    // 0. ZENTRALE SALE-STEUERUNG (Nur hier anpassen!)
+    // =========================================================
+    const SALE_CONFIG = {
+      aktiv: true,              // true = Sale an | false = Sale aus (Normalpreise)
+      name: 'Winter-Sale',      // Name der Aktion (z.B. 'Winter-Sale', 'Frühlings-Sale')
+      rabattProzent: 20,        // Rabatt in % (z.B. 20 für 20 %)
+      gueltigBis: '31.12.2026', // Enddatum der Aktion (leer lassen '' falls ohne Datum)
+      datumText: 'Nov. 2026',   // Anzeige in der News-Karte
+      datumIso: '2026-11'
+    };
+
+    function applySaleConfig() {
+      if (!SALE_CONFIG.aktiv) return;
+
+      const badgeLabel = `${SALE_CONFIG.rabattProzent} % ${SALE_CONFIG.name}`;
+      const faktor = 1 - SALE_CONFIG.rabattProzent / 100;
+      const bisText = SALE_CONFIG.gueltigBis ? ` (nur bis zum ${SALE_CONFIG.gueltigBis})` : '';
+
+      // 1. Preise & Badges auf allen vier Karten aktualisieren
+      document.querySelectorAll('[data-sale-card]').forEach((card) => {
+        const badge = card.querySelector('[data-sale-badge]');
+        const priceEl = card.querySelector('[data-base-price]');
+
+        if (badge) {
+          const defaultBadge = card.dataset.defaultBadge;
+          badge.textContent = defaultBadge ? `${defaultBadge} · ${badgeLabel}` : badgeLabel;
+          badge.hidden = false;
+        }
+
+        if (priceEl) {
+          const basePrice = Number(priceEl.dataset.basePrice);
+          const salePrice = Math.round(basePrice * faktor);
+          priceEl.innerHTML = `<del>${basePrice} €</del> ${salePrice} €`;
+        }
+      });
+
+      // 2. Schräge Banderole oben rechts einblenden
+      const ribbonEl = document.getElementById('saleDeadlineRibbon');
+      if (ribbonEl && SALE_CONFIG.gueltigBis) {
+        ribbonEl.textContent = `Nur bis ${SALE_CONFIG.gueltigBis}`;
+        ribbonEl.hidden = false;
+      }
+
+      // 3. Hinweis-Texte unter "Angebote" ergänzen
+      const leadEl = document.getElementById('angeboteLead');
+      if (leadEl) {
+        leadEl.textContent = `Klare Pakete statt Kleingedrucktes – aktuell mit ${badgeLabel}${bisText} auf alle Leistungen und Pakete.`;
+      }
+
+      const noteEl = document.getElementById('priceNote');
+      if (noteEl) {
+        noteEl.textContent = `Alle Preise sind unverbindliche Richtwerte – den genauen Umfang legen wir gemeinsam vorab fest. Der ${SALE_CONFIG.name} gilt${bisText ? ` nur bis zum ${SALE_CONFIG.gueltigBis}` : ''} für alle Neuaufträge.`;
+      }
+
+      // 4. News-Karte einblenden & befüllen
+      const newsCard = document.getElementById('saleNewsCard');
+      if (newsCard) {
+        document.getElementById('saleNewsTitle').textContent = `${SALE_CONFIG.name}: ${SALE_CONFIG.rabattProzent} % auf alles`;
+        document.getElementById('saleNewsText').textContent = `Aktuell gibt es ${SALE_CONFIG.rabattProzent} % Rabatt auf alle unsere Leistungen${bisText} – von Webseiten über Software & Tools bis hin zu Wartung & Updates.`;
+        const timeEl = document.getElementById('saleNewsDate');
+        timeEl.textContent = SALE_CONFIG.datumText;
+        timeEl.setAttribute('datetime', SALE_CONFIG.datumIso);
+        newsCard.hidden = false;
+      }
+    }
+
+    applySaleConfig();
+
+    // =========================================================
     // 1. Scroll-Fortschrittsbalken
+    // =========================================================
     const progressBar = document.getElementById('scrollProgressBar');
 
     function updateScrollProgress() {
@@ -403,13 +486,15 @@
     window.addEventListener('resize', updateScrollProgress, { passive: true });
     updateScrollProgress();
 
+    // =========================================================
     // 2. Seiten-Suche
+    // =========================================================
     const searchForm = document.getElementById('searchForm');
     const searchInput = document.getElementById('searchInput');
 
     const searchRoutes = [
-      { target: '#angebote', keywords: ['angebot', 'preis', 'kosten', 'webseite', 'website', 'software', 'bot', 'wartung', 'paket', 'euro', '€'] },
-      { target: '#neues', keywords: ['neu', 'news', 'update', 'meilenstein', 'whatsapp', 'maschinenraum'] },
+      { target: '#angebote', keywords: ['angebot', 'preis', 'kosten', 'webseite', 'website', 'software', 'bot', 'wartung', 'paket', 'euro', '€', 'winter', 'sale', 'rabatt', 'aktion'] },
+      { target: '#neues', keywords: ['neu', 'news', 'update', 'meilenstein', 'whatsapp', 'maschinenraum', 'winter', 'sale', 'aktion'] },
       { target: '#unternehmen', keywords: ['unternehmen', 'story', 'über', 'team', 'werte', 'vertrauen', 'samtech'] },
       { target: '#karriere', keywords: ['karriere', 'job', 'bewerbung', 'bewerben', 'initiativ', 'arbeit', 'stelle', 'lebenslauf'] },
       { target: '#impressum', keywords: ['kontakt', 'impressum', 'email', 'mail', 'telefon', 'nummer', 'adresse', 'ust', 'inhaber'] }

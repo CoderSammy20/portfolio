@@ -515,6 +515,7 @@ body {
 .price-amount {
   display: flex;
   align-items: baseline;
+  flex-wrap: wrap;
   gap: 0.35rem;
   margin-bottom: 1.35rem;
   padding-bottom: 1.1rem;
@@ -533,6 +534,14 @@ body {
   font-weight: 800;
   color: var(--ink);
   letter-spacing: -0.03em;
+}
+
+.price-value del {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--nav-muted);
+  text-decoration-thickness: 2px;
+  margin-right: 0.25rem;
 }
 
 .price-features {
@@ -937,4 +946,38 @@ body {
   outline-offset: 8px;
   border-radius: 14px;
   transition: outline-color 0.3s ease;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* =========================================================
+   Schräge Ecken-Banderole ("Nur bis 30.12.2026")
+   ========================================================= */
+.sale-ribbon {
+  position: absolute;
+  top: -16px;
+  right: -28px;
+  z-index: 5;
+  padding: 0.42rem 0.95rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), #1d4ed8);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  box-shadow: 0 8px 18px rgba(37, 99, 235, 0.28);
+  transform: rotate(15deg);
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .sale-ribbon {
+    top: -14px;
+    right: -18px;
+    font-size: 0.72rem;
+    padding: 0.35rem 0.8rem;
+  }
 }

@@ -1,5 +1,7 @@
 (() => {
-  const LEADERBOARD_URL = "https://samtech-access-api.codersammy.workers.dev/leaderboard";
+  const SUPABASE_URL = "https://pqynauwrrkmgvauvaqyd.supabase.co/rest/v1/leaderboard";
+  const SUPABASE_KEY = "sb_publishable_mrxaBN_mqDDRvtkpssW1UA_E0-nPusg";
+  const LEADERBOARD_URL = SUPABASE_URL + "?select=name,score&order=score.desc,created_at.asc&limit=10";
 
   const stage = document.getElementById("debug-stage");
   const overlay = document.getElementById("debug-overlay");
@@ -249,7 +251,7 @@
   async function fetchLeaderboard() {
     if (!leaderboardListEl) return;
     try {
-      const res = await fetch(LEADERBOARD_URL);
+      const res = await fetch(LEADERBOARD_URL, { headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY } });
       if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       renderLeaderboard(data);
@@ -263,14 +265,13 @@
 
   async function submitScore(name, score) {
     try {
-      const res = await fetch(LEADERBOARD_URL, {
+      const res = await fetch(SUPABASE_URL, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: { "Content-Type": "application/json", apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, Prefer: "return=minimal" },
         body: JSON.stringify({ name, score }),
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
-      const updatedTop10 = await res.json();
-      renderLeaderboard(updatedTop10);
+      await fetchLeaderboard();
     } catch (err) {
       // Fehler beim Senden sollen die Endanzeige nicht blockieren
     }

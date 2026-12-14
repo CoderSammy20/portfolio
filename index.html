@@ -50,9 +50,9 @@
     .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
     .contact-field{display:grid;gap:.45rem;font-weight:700;font-size:.95rem;color:var(--ink)}
     .contact-field-wide{grid-column:1/-1}
-    .contact-field input,.contact-field textarea{width:100%;box-sizing:border-box;padding:.85rem 1rem;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:500;transition:border-color .2s,box-shadow .2s}
+    .contact-field input,.contact-field textarea,.contact-field select{width:100%;box-sizing:border-box;padding:.85rem 1rem;border:1px solid #cbd5e1;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-weight:500;transition:border-color .2s,box-shadow .2s}
     .contact-field textarea{resize:vertical;min-height:140px}
-    .contact-field input:focus,.contact-field textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(37,99,235,.16)}
+    .contact-field input:focus,.contact-field textarea:focus,.contact-field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(37,99,235,.16)}
     .contact-honeypot{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important}
     .contact-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
     .contact-status{margin:0;font-weight:700;line-height:1.5}
@@ -60,6 +60,11 @@
     .contact-status.is-error{color:#b91c1c}
     .contact-note{grid-column:1/-1;margin:0;color:var(--ink2);font-size:.9rem;line-height:1.6}
     @media (max-width:700px){.contact-section{padding-inline:1rem}.contact-card{padding:1.8rem 1.4rem}.contact-form{grid-template-columns:1fr}.contact-actions .btn{width:100%}}
+    /* Bewerbungsformular */
+    .application-card{margin-top:2rem;background:var(--surface);border:1px solid var(--border);border-radius:24px;box-shadow:0 20px 45px rgba(15,23,42,.08);padding:2.6rem;position:relative;overflow:hidden}
+    .application-card::before{content:"";position:absolute;inset:0 auto 0 0;width:6px;background:linear-gradient(180deg,var(--amber),var(--accent))}
+    .application-title{margin:1rem 0 .7rem;font-size:clamp(1.7rem,3.5vw,2.4rem);font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--ink)}
+    @media (max-width:700px){.application-card{padding:1.8rem 1.4rem}}
   </style>
 </head>
 <body>
@@ -377,7 +382,7 @@
               Im Moment suchen wir niemanden aktiv, aber wir lernen gern Menschen kennen, die Technik, Design oder Kundenkontakt mit Leidenschaft leben. Initiativbewerbungen sind ausdrücklich willkommen.
             </p>
             <a
-              href="mailto:info@sam-tech.tech?subject=Initiativbewerbung%20bei%20SamTech"
+              href="#bewerbung"
               class="btn btn-primary"
             >
               Initiativ bewerben →
@@ -417,6 +422,50 @@
             </aside>
           </div>
         </div>
+          <div class="application-card" id="bewerbung">
+            <span class="contact-eyebrow">💼 Bewerbung</span>
+            <h3 class="application-title">Initiativ bewerben</h3>
+            <p class="contact-text">Erzählen Sie uns kurz, wer Sie sind und in welchem Bereich Sie SamTech unterstützen möchten. Ihre Bewerbung landet direkt bei uns.</p>
+            <form class="contact-form" id="applicationForm" novalidate>
+              <label class="contact-field">
+                Name *
+                <input type="text" name="name" autocomplete="name" required maxlength="120" placeholder="Ihr Name">
+              </label>
+              <label class="contact-field">
+                E-Mail *
+                <input type="email" name="email" autocomplete="email" required maxlength="160" placeholder="name@beispiel.de">
+              </label>
+              <label class="contact-field">
+                Telefon (optional)
+                <input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="+49 …">
+              </label>
+              <label class="contact-field">
+                Position / Bereich *
+                <select name="position" required>
+                  <option value="Initiativbewerbung">Initiativbewerbung</option>
+                  <option value="Softwareentwicklung">Softwareentwicklung</option>
+                  <option value="Webentwicklung">Webentwicklung</option>
+                  <option value="Technik / Support">Technik / Support</option>
+                  <option value="Design">Design</option>
+                  <option value="Kundenkontakt">Kundenkontakt</option>
+                  <option value="Sonstiges">Sonstiges</option>
+                </select>
+              </label>
+              <label class="contact-field contact-field-wide">
+                Nachricht *
+                <textarea name="message" required maxlength="4000" placeholder="Kurzvorstellung, Erfahrung, Portfolio oder Lebenslauf-Link …"></textarea>
+              </label>
+              <label class="contact-honeypot" aria-hidden="true">
+                Website
+                <input type="text" name="website" tabindex="-1" autocomplete="off">
+              </label>
+              <div class="contact-actions">
+                <button type="submit" class="btn btn-primary" id="applicationSubmit">Bewerbung senden →</button>
+                <p class="contact-status" id="applicationStatus" role="status" aria-live="polite" hidden></p>
+              </div>
+              <p class="contact-note">Mit dem Absenden stimmen Sie zu, dass wir Ihre Angaben zur Bearbeitung Ihrer Bewerbung verwenden dürfen.</p>
+            </form>
+          </div>
       </div>
     </section>
 
@@ -732,6 +781,75 @@
         } finally {
           contactSubmit.disabled = false;
           contactSubmit.textContent = 'Nachricht senden →';
+        }
+      });
+    }
+
+
+    // =========================================================
+    // Bewerbungsformular -> Supabase applications (Sam Tech App)
+    // =========================================================
+    const applicationForm = document.getElementById('applicationForm');
+    if (applicationForm) {
+      const applicationStatus = document.getElementById('applicationStatus');
+      const applicationSubmit = document.getElementById('applicationSubmit');
+      const showApplicationStatus = (text, isSuccess) => {
+        applicationStatus.textContent = text;
+        applicationStatus.className = 'contact-status ' + (isSuccess ? 'is-success' : 'is-error');
+        applicationStatus.hidden = false;
+      };
+
+      applicationForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        const formData = new FormData(applicationForm);
+        const value = (name) => String(formData.get(name) || '').trim();
+
+        if (value('website')) {
+          applicationForm.reset();
+          showApplicationStatus('Vielen Dank! Ihre Bewerbung wurde gesendet. Wir melden uns bald bei Ihnen.', true);
+          return;
+        }
+
+        const payload = {
+          name: value('name'),
+          email: value('email'),
+          phone: value('phone') || null,
+          position: value('position') || 'Initiativbewerbung',
+          message: value('message'),
+          status: 'neu'
+        };
+
+        if (!payload.name || !payload.email || !payload.position || !payload.message) {
+          showApplicationStatus('Bitte füllen Sie alle Pflichtfelder aus.', false);
+          return;
+        }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(payload.email)) {
+          showApplicationStatus('Bitte geben Sie eine gültige E-Mail-Adresse ein.', false);
+          return;
+        }
+
+        applicationSubmit.disabled = true;
+        applicationSubmit.textContent = 'Wird gesendet …';
+        applicationStatus.hidden = true;
+        try {
+          const response = await fetch('https://pqynauwrrkmgvauvaqyd.supabase.co/rest/v1/applications', {
+            method: 'POST',
+            headers: {
+              apikey: 'sb_publishable_mrxaBN_mqDDRvtkpssW1UA_E0-nPusg',
+              Authorization: 'Bearer sb_publishable_mrxaBN_mqDDRvtkpssW1UA_E0-nPusg',
+              'Content-Type': 'application/json',
+              Prefer: 'return=minimal'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          applicationForm.reset();
+          showApplicationStatus('Vielen Dank! Ihre Bewerbung wurde gesendet. Wir melden uns bald bei Ihnen.', true);
+        } catch (error) {
+          showApplicationStatus('Die Bewerbung konnte leider nicht gesendet werden. Bitte versuchen Sie es später erneut oder schreiben Sie uns an info@sam-tech.tech.', false);
+        } finally {
+          applicationSubmit.disabled = false;
+          applicationSubmit.textContent = 'Bewerbung senden →';
         }
       });
     }

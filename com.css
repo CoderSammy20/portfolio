@@ -44,6 +44,7 @@ body {
 }
 
 .header-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -51,6 +52,13 @@ body {
   max-width: 1120px;
   margin-inline: auto;
   padding: 1rem 2rem;
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-left: auto;
 }
 
 .brand {
@@ -84,58 +92,68 @@ body {
   color: var(--ink2);
 }
 
+/* Dropdown-Panel des Hamburger-Menüs (Desktop + Mobil) */
 .header-actions {
-  display: flex;
-  align-items: center;
-  gap: 2rem;
+  position: absolute;
+  top: calc(100% - 0.35rem);
+  right: 2rem;
+  z-index: 99;
+  width: min(300px, calc(100vw - 2.5rem));
+  padding: 0.6rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 24px 50px rgba(15, 23, 42, 0.16);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-8px) scale(0.98);
+  transform-origin: top right;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.header-actions.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0) scale(1);
 }
 
 .nav-list {
   display: flex;
-  align-items: center;
-  gap: 1.75rem;
+  flex-direction: column;
+  gap: 0.15rem;
   list-style: none;
   margin: 0;
   padding: 0;
-  flex-wrap: wrap;
 }
 
 .nav a {
-  position: relative;
-  display: inline-block;
-  padding: 0.45rem 0;
+  display: block;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
   text-decoration: none;
   font-family: var(--font-sans);
   font-weight: 700;
-  font-size: 0.98rem;
+  font-size: 1rem;
   color: var(--nav-muted);
-  transition: color 0.22s ease;
-}
-
-.nav a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 2.5px;
-  background: var(--accent);
-  border-radius: 999px;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: color 0.18s ease, background-color 0.18s ease;
 }
 
 .nav a:hover,
 .nav a:focus-visible,
 .nav a.is-active {
   color: var(--ink);
+  background: #eff6ff;
 }
 
-.nav a:hover::after,
-.nav a:focus-visible::after,
-.nav a.is-active::after {
-  transform: scaleX(1);
+.nav-impressum {
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid var(--border);
+}
+
+.nav-impressum a {
+  font-size: 0.9rem;
+  font-weight: 600;
 }
 
 .search-box {
@@ -983,10 +1001,10 @@ body {
 }
 
 /* =========================================================
-   Mobile-Navigation (Hamburger-Menü)
+   Hamburger-Menü (Desktop + Mobil)
    ========================================================= */
 .menu-toggle {
-  display: none;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   width: 42px;
@@ -1058,50 +1076,21 @@ body {
     gap: 1rem;
   }
 
-  .menu-toggle {
-    display: inline-flex;
-  }
-
   .header-actions {
-    display: none;
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 1.15rem;
-    padding: 1.15rem 1.25rem 1.5rem;
-    background: var(--surface);
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.1);
-    z-index: 99;
+    right: 1.25rem;
   }
+}
 
-  .header-actions.is-open {
-    display: flex;
-  }
-
-  .nav-list {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.25rem;
-  }
-
-  .nav a {
-    display: block;
-    padding: 0.65rem 0.4rem;
-    font-size: 1rem;
-  }
-
-  .nav a::after {
-    display: none;
-  }
-
+@media (max-width: 560px) {
   .search-box {
-    width: 100%;
     min-width: 0;
-    box-sizing: border-box;
+    width: 132px;
+    padding-inline: 0.8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-actions {
+    transition: none;
   }
 }

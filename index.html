@@ -74,24 +74,7 @@
         <span class="brand-sub">Company</span>
       </a>
 
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="headerActions">
-        <span class="menu-toggle-bars" aria-hidden="true"></span>
-      </button>
-
-      <div class="header-actions" id="headerActions">
-        <nav class="nav" aria-label="Hauptnavigation">
-          <ul class="nav-list">
-            <li><a class="Hlink" href="https://sam-tech.tech/portfolio">Portfolio</a></li>
-            <li><a href="#angebote">Angebote</a></li>
-            <li><a href="#neues">Neues</a></li>
-            <li><a href="#unternehmen">Unternehmen</a></li>
-            <li><a href="#karriere">Karriere</a></li>
-            <li><a href="https://discord.gg/V8nXRnwyKU" target="_blank" rel="noopener">Discord</a></li>
-            <li><a href="#kontakt">Kontakt</a></li>
-          </ul>
-        </nav>
-
-        <a href="#impressum" style="font-size:.85rem;color:#64748b;margin-right:.8rem">Impressum</a>
+      <div class="header-tools">
         <form class="search-box" id="searchForm" role="search">
           <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
             <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
@@ -105,6 +88,25 @@
             aria-label="Seite durchsuchen"
           />
         </form>
+
+        <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="headerActions">
+          <span class="menu-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </div>
+
+      <div class="header-actions" id="headerActions">
+        <nav class="nav" aria-label="Hauptnavigation">
+          <ul class="nav-list">
+            <li><a class="Hlink" href="https://sam-tech.tech/portfolio">Portfolio</a></li>
+            <li><a href="#angebote">Angebote</a></li>
+            <li><a href="#neues">Neues</a></li>
+            <li><a href="#unternehmen">Unternehmen</a></li>
+            <li><a href="#karriere">Karriere</a></li>
+            <li><a href="https://discord.gg/V8nXRnwyKU" target="_blank" rel="noopener">Discord</a></li>
+            <li><a href="#kontakt">Kontakt</a></li>
+            <li class="nav-impressum"><a href="#impressum">Impressum</a></li>
+          </ul>
+        </nav>
       </div>
     </div>
 
@@ -803,20 +805,36 @@
       });
     }
   
-    // Mobil-Menü (Karriere, Angebote, Neues ...)
+    // Hamburger-Menü (Desktop + Mobil)
     const menuToggle = document.getElementById('menuToggle');
     const headerActions = document.getElementById('headerActions');
     if (menuToggle && headerActions) {
-      menuToggle.addEventListener('click', () => {
-        const open = headerActions.classList.toggle('is-open');
+      const setMenuOpen = (open) => {
+        headerActions.classList.toggle('is-open', open);
         menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
         menuToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+      };
+      const closeMenu = () => setMenuOpen(false);
+
+      menuToggle.addEventListener('click', () => {
+        setMenuOpen(!headerActions.classList.contains('is-open'));
       });
+
       headerActions.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => {
-          headerActions.classList.remove('is-open');
-          menuToggle.setAttribute('aria-expanded', 'false');
-        });
+        link.addEventListener('click', closeMenu);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!headerActions.classList.contains('is-open')) return;
+        if (headerActions.contains(event.target) || menuToggle.contains(event.target)) return;
+        closeMenu();
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && headerActions.classList.contains('is-open')) {
+          closeMenu();
+          menuToggle.focus();
+        }
       });
     }
 </script>

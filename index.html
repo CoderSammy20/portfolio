@@ -40,7 +40,11 @@
         <span class="brand-sub">Company</span>
       </a>
 
-      <div class="header-actions">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="headerActions">
+        <span class="menu-toggle-bars" aria-hidden="true"></span>
+      </button>
+
+      <div class="header-actions" id="headerActions">
         <nav class="nav" aria-label="Hauptnavigation">
           <ul class="nav-list">
             <li><a class="Hlink" href="https://sam-tech.tech/portfolio">Portfolio</a></li>
@@ -554,6 +558,23 @@
         }
       });
     }
-  </script>
+  
+    // Mobil-Menü (Karriere, Angebote, Neues ...)
+    const menuToggle = document.getElementById('menuToggle');
+    const headerActions = document.getElementById('headerActions');
+    if (menuToggle && headerActions) {
+      menuToggle.addEventListener('click', () => {
+        const open = headerActions.classList.toggle('is-open');
+        menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        menuToggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+      });
+      headerActions.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          headerActions.classList.remove('is-open');
+          menuToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+</script>
 </body>
 </html>

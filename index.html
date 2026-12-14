@@ -259,7 +259,7 @@
           </p>
         </div>
 
-        <div class="news-grid">
+        <div class="news-grid" id="newsGrid">
           <article class="news-card" id="saleNewsCard" hidden>
             <span class="news-tag is-milestone">Aktion</span>
             <h3 class="news-title" id="saleNewsTitle"></h3>
@@ -634,6 +634,34 @@
       applySaleConfig();
     }
     loadLiveData();
+
+    // Neuigkeiten live aus der Sam Tech App (Supabase news)
+    // Fallback: statische Karten bleiben, wenn Fetch fehlschlägt oder leer ist.
+    async function loadNews() {
+      const grid = document.getElementById('newsGrid');
+      if (!grid) return;
+      const escHtml = (v) => String(v == null ? '' : v)
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+      try {
+        const res = await fetch('https://pqynauwrrkmgvauvaqyd.supabase.co/rest/v1/news?active=eq.true&order=sort.asc', {
+          headers: { apikey: 'sb_publishable_mrxaBN_mqDDRvtkpssW1UA_E0-nPusg', Authorization: 'Bearer sb_publishable_mrxaBN_mqDDRvtkpssW1UA_E0-nPusg' }
+        });
+        if (!res.ok) return;
+        const news = await res.json();
+        if (!Array.isArray(news) || news.length === 0) return;
+        grid.innerHTML = news.map((n) => {
+          const milestone = n.category === 'Aktion' || n.category === 'Meilenstein';
+          return '<article class="news-card">' +
+            '<span class="news-tag' + (milestone ? ' is-milestone' : '') + '">' + escHtml(n.category || 'Neuheit') + '</span>' +
+            '<h3 class="news-title">' + escHtml(n.title || '') + '</h3>' +
+            '<p class="news-text">' + escHtml(n.body || '') + '</p>' +
+            '<time class="news-date">' + escHtml(n.date_label || '') + '</time>' +
+            '</article>';
+        }).join('');
+      } catch (e) { /* statische Karten bleiben */ }
+    }
+    loadNews();
 
     // =========================================================
     // Kontaktformular -> Supabase requests (Sam Tech App, Phase 3)

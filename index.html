@@ -10,6 +10,23 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="com.css">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='28' fill='%23ffffff'%3EST%3C/text%3E%3Ccircle cx='52' cy='14' r='6' fill='%23f59e0b'/%3E%3C/svg%3E">
+  <style>
+    /* Animierte Emojis */
+    .animated-emoji{display:inline-block;line-height:1;will-change:transform;transform-origin:center}
+    .emoji-float{animation:emoji-float 2.6s ease-in-out infinite}
+    .emoji-bounce{animation:emoji-bounce 1.8s ease-in-out infinite}
+    .emoji-spin{animation:emoji-spin 4s linear infinite}
+    .emoji-pulse{animation:emoji-pulse 1.6s ease-in-out infinite}
+    .emoji-wiggle{animation:emoji-wiggle 2.2s ease-in-out infinite}
+    .emoji-check{display:inline-block;animation:emoji-check 2.4s ease-in-out infinite}
+    @keyframes emoji-float{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
+    @keyframes emoji-bounce{0%,100%{transform:translateY(0)}35%{transform:translateY(-8px)}55%{transform:translateY(0)}70%{transform:translateY(-4px)}}
+    @keyframes emoji-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+    @keyframes emoji-pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+    @keyframes emoji-wiggle{0%,100%{transform:rotate(0deg)}20%{transform:rotate(-10deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(6deg)}}
+    @keyframes emoji-check{0%,100%{transform:scale(1)}50%{transform:scale(1.25) rotate(-6deg)}}
+    @media (prefers-reduced-motion:reduce){.animated-emoji,.emoji-check{animation:none}}
+  </style>
 </head>
 <body>
   <div id="top"></div>
@@ -112,7 +129,7 @@
         <div class="pricing-grid">
           <article class="price-card" data-sale-card>
             <span class="price-badge" data-sale-badge hidden></span>
-            <div class="price-icon" aria-hidden="true">🌐</div>
+            <div class="price-icon" aria-hidden="true"><span class="animated-emoji emoji-float">🌐</span></div>
             <h3 class="price-title">Webseite Starter</h3>
             <p class="price-desc">Schlanke One-Page-Seite für Ihr Projekt, Ihr Angebot oder den ersten Auftritt.</p>
             <div class="price-amount">
@@ -121,15 +138,15 @@
               <span class="price-unit">einmalig</span>
             </div>
             <ul class="price-features">
-              <li>✓ Responsives Design</li>
-              <li>✓ Kontaktformular</li>
-              <li>✓ Saubere Grundstruktur</li>
+              <li><span class="emoji-check">✓</span> Responsives Design</li>
+              <li><span class="emoji-check">✓</span> Kontaktformular</li>
+              <li><span class="emoji-check">✓</span> Saubere Grundstruktur</li>
             </ul>
           </article>
 
           <article class="price-card is-featured" data-sale-card data-default-badge="Beliebt">
             <span class="price-badge" data-sale-badge>Beliebt</span>
-            <div class="price-icon" aria-hidden="true">🚀</div>
+            <div class="price-icon" aria-hidden="true"><span class="animated-emoji emoji-bounce">🚀</span></div>
             <h3 class="price-title">Webseite Business</h3>
             <p class="price-desc">Mehrseitiger Auftritt mit Animationen, klaren Sektionen und individuellem Look.</p>
             <div class="price-amount">
@@ -138,15 +155,15 @@
               <span class="price-unit">einmalig</span>
             </div>
             <ul class="price-features">
-              <li>✓ Mehrere Bereiche &amp; Sektionen</li>
-              <li>✓ Sanfte Scroll-Animationen</li>
-              <li>✓ Performance-Optimierung</li>
+              <li><span class="emoji-check">✓</span> Mehrere Bereiche &amp; Sektionen</li>
+              <li><span class="emoji-check">✓</span> Sanfte Scroll-Animationen</li>
+              <li><span class="emoji-check">✓</span> Performance-Optimierung</li>
             </ul>
           </article>
 
           <article class="price-card" data-sale-card>
             <span class="price-badge" data-sale-badge hidden></span>
-            <div class="price-icon" aria-hidden="true">⚙️</div>
+            <div class="price-icon" aria-hidden="true"><span class="animated-emoji emoji-spin">⚙️</span></div>
             <h3 class="price-title">Software &amp; Tools</h3>
             <p class="price-desc">Individuelle Skripte, Bots, kleine Web-Tools und praxisnahe Automatisierungen.</p>
             <div class="price-amount">
@@ -155,9 +172,9 @@
               <span class="price-unit">pro Stunde</span>
             </div>
             <ul class="price-features">
-              <li>✓ Persönliche Abstimmung</li>
-              <li>✓ Maßgeschneiderte Lösung</li>
-              <li>✓ Nachvollziehbare Übergabe</li>
+              <li><span class="emoji-check">✓</span> Persönliche Abstimmung</li>
+              <li><span class="emoji-check">✓</span> Maßgeschneiderte Lösung</li>
+              <li><span class="emoji-check">✓</span> Nachvollziehbare Übergabe</li>
             </ul>
           </article>
 
@@ -165,7 +182,7 @@
             <span class="price-badge" data-sale-badge hidden></span>
             <!-- Schräge Banderole oben rechts -->
             <span class="sale-ribbon" id="saleDeadlineRibbon" hidden></span>
-            <div class="price-icon" aria-hidden="true">🛡️</div>
+            <div class="price-icon" aria-hidden="true"><span class="animated-emoji emoji-pulse">🛡️</span></div>
             <h3 class="price-title">Wartung &amp; Updates</h3>
             <p class="price-desc">Regelmäßige Updates, kleine Anpassungen im laufenden Betrieb und direkter Support.</p>
             <div class="price-amount">
@@ -174,9 +191,9 @@
               <span class="price-unit">pro Monat</span>
             </div>
             <ul class="price-features">
-              <li>✓ Laufende Pflege &amp; Updates</li>
-              <li>✓ Kleine Text- &amp; Layout-Checks</li>
-              <li>✓ Direkter Ansprechpartner</li>
+              <li><span class="emoji-check">✓</span> Laufende Pflege &amp; Updates</li>
+              <li><span class="emoji-check">✓</span> Kleine Text- &amp; Layout-Checks</li>
+              <li><span class="emoji-check">✓</span> Direkter Ansprechpartner</li>
             </ul>
           </article>
         </div>
@@ -268,7 +285,7 @@
 
           <div class="company-values">
             <article class="value-card">
-              <div class="value-icon" aria-hidden="true">🤝</div>
+              <div class="value-icon" aria-hidden="true"><span class="animated-emoji emoji-wiggle">🤝</span></div>
               <div class="value-body">
                 <h3 class="value-title">Vertrauen</h3>
                 <p class="value-text">Offene Absprachen, feste Preise, keine Überraschungen.</p>
@@ -276,7 +293,7 @@
             </article>
 
             <article class="value-card">
-              <div class="value-icon" aria-hidden="true">✨</div>
+              <div class="value-icon" aria-hidden="true"><span class="animated-emoji emoji-pulse">✨</span></div>
               <div class="value-body">
                 <h3 class="value-title">Klarheit</h3>
                 <p class="value-text">Einfache Lösungen statt unnötiger Komplexität.</p>
@@ -284,7 +301,7 @@
             </article>
 
             <article class="value-card">
-              <div class="value-icon" aria-hidden="true">⚡</div>
+              <div class="value-icon" aria-hidden="true"><span class="animated-emoji emoji-bounce">⚡</span></div>
               <div class="value-body">
                 <h3 class="value-title">Tempo</h3>
                 <p class="value-text">Schnell zum ersten Ergebnis, dann gemeinsam verfeinern.</p>
@@ -292,7 +309,7 @@
             </article>
 
             <article class="value-card">
-              <div class="value-icon" aria-hidden="true">🌱</div>
+              <div class="value-icon" aria-hidden="true"><span class="animated-emoji emoji-float">🌱</span></div>
               <div class="value-body">
                 <h3 class="value-title">Wachstum</h3>
                 <p class="value-text">Wir lernen ständig dazu – und Ihr Projekt wächst mit.</p>
@@ -328,9 +345,9 @@
             <aside class="career-checklist" aria-label="Das gehört in Ihre Bewerbung">
               <h3 class="career-side-title">Das gehört in Ihre Bewerbung</h3>
               <ul class="career-checklist-items">
-                <li>✓ Kurzvorstellung</li>
-                <li>✓ Lebenslauf oder Portfolio</li>
-                <li>✓ Ihr Wunschbereich</li>
+                <li><span class="emoji-check">✓</span> Kurzvorstellung</li>
+                <li><span class="emoji-check">✓</span> Lebenslauf oder Portfolio</li>
+                <li><span class="emoji-check">✓</span> Ihr Wunschbereich</li>
               </ul>
             </aside>
 
@@ -338,19 +355,19 @@
               <h3 class="career-side-title">Das erwartet Sie bei uns</h3>
               <ul class="career-benefits-list">
                 <li>
-                  <span class="benefit-dot" aria-hidden="true">🕒</span>
+                  <span class="benefit-dot" aria-hidden="true"><span class="animated-emoji emoji-spin">🕒</span></span>
                   <span>Flexible Arbeitszeiten</span>
                 </li>
                 <li>
-                  <span class="benefit-dot" aria-hidden="true">🚀</span>
+                  <span class="benefit-dot" aria-hidden="true"><span class="animated-emoji emoji-bounce">🚀</span></span>
                   <span>Junges Team</span>
                 </li>
                 <li>
-                  <span class="benefit-dot" aria-hidden="true">💬</span>
+                  <span class="benefit-dot" aria-hidden="true"><span class="animated-emoji emoji-wiggle">💬</span></span>
                   <span>Kommunikation auf Augenhöhe</span>
                 </li>
                 <li>
-                  <span class="benefit-dot" aria-hidden="true">🎉</span>
+                  <span class="benefit-dot" aria-hidden="true"><span class="animated-emoji emoji-bounce">🎉</span></span>
                   <span>Team-Events</span>
                 </li>
               </ul>
